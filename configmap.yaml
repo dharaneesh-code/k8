@@ -1,0 +1,11 @@
+apiVersion: v1
+data:
+  APP_ENV: production
+  CUSTOM_HEADER: Hello-from-K8s
+kind: ConfigMap
+metadata:
+  creationTimestamp: "2026-12-15T08:37:39Z"
+  name: nginx-config
+  namespace: nginx-lab
+  resourceVersion: "37474"
+  uid: de138529-f839-4382-bdea-cac2838dfd87

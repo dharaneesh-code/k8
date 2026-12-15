@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","kind":"PersistentVolumeClaim","metadata":{"annotations":{},"name":"nginx-pvc","namespace":"nginx-lab"},"spec":{"accessModes":["ReadWriteOnce"],"resources":{"requests":{"storage":"1Gi"}}}}
+    pv.kubernetes.io/bind-completed: "yes"
+    pv.kubernetes.io/bound-by-controller: "yes"
+    volume.beta.kubernetes.io/storage-provisioner: k8s.io/minikube-hostpath
+    volume.kubernetes.io/storage-provisioner: k8s.io/minikube-hostpath
+  creationTimestamp: "2026-12-15T08:42:53Z"
+  finalizers:
+  - kubernetes.io/pvc-protection
+  name: nginx-pvc
+  namespace: nginx-lab
+  resourceVersion: "37926"
+  uid: 1e776cb8-6cb0-40d8-98c9-4f06cf06c200
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: standard
+  volumeMode: Filesystem
+  volumeName: pvc-1e776cb8-6cb0-40d8-98c9-4f06cf06c200
+status:
+  accessModes:
+  - ReadWriteOnce
+  capacity:
+    storage: 1Gi
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-15T08:43:31Z"
+    message: A pod is currently referencing this PVC
+    reason: PodUsingPVC
+    status: "False"
+    type: Unused
+  phase: Bound
